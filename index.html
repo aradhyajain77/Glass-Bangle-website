@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kangana — Handcrafted Firozabad Bangles | कंगना</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Click-Only Luxury Intro Opener -->
+  <div class="intro-opener" id="introOpener" role="dialog" aria-label="Welcome to Kangana">
+    <div class="opener-sparks" id="openerSparks"></div>
+    <div class="opener-content">
+      <div class="opener-seal">K</div>
+      <div class="opener-eyebrow">Firozabad · Handcrafted Bangles</div>
+      <div class="opener-title">Kangana <span style="font-size:0.6em; opacity:.88;">कंगना</span></div>
+      <p class="opener-sub">Everyday velvet, sparkling stone stacks &amp; heirloom real gold work — curated for every occasion.</p>
+      <button type="button" class="opener-enter-btn" id="enterBoutiqueBtn">Enter Boutique →</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <span class="brand-name serif" id="brandName">Kangana</span>
+          <span class="brand-sub" data-i18n="brandSub">Firozabad Bangles · Authentic Craft</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#collection" data-i18n="navCollection">Collection</a>
+        <a href="#bridalTray" data-i18n="navTray">Bridal Tray</a>
+        <a href="#matcher" data-i18n="navMatcher">Match Outfit</a>
+        <a href="#sizeGuide" data-i18n="navSize">Size Guide</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="langEn">EN</button>
+          <button type="button" class="lang-btn" id="langHi">हिं</button>
+        </div>
+        <button type="button" class="pill-btn" id="openOwnerBtn" title="Shopkeeper Mode">
+          <span>⚙️</span><span class="hide-sm" data-i18n="ownerBtn">Shopkeeper</span>
+        </button>
+        <button type="button" class="pill-btn bag-btn" id="openBagBtn">
+          <span data-i18n="bagBtn">Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="heroEyebrow">✨ Handcrafted in Firozabad · Boutique Lookbook</div>
+          <h1 data-i18n="heroTitle">Everyday velvet to heirloom real gold bangles.</h1>
+          <p data-i18n="heroDesc">Pick your favorite colour, match with your saree or suit, choose your size, and order directly on WhatsApp in seconds — no login needed.</p>
+          <div class="hero-ctas">
+            <a href="#collection" class="btn-primary" style="text-decoration:none;" data-i18n="heroCta1">Explore Bangles</a>
+            <a href="#matcher" class="btn-secondary" style="text-decoration:none;" data-i18n="heroCta2">Match With Outfit</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item"><span class="trust-dot"></span><span data-i18n="trust1">Curated Firozabad Designs</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span data-i18n="trust2">Real Gold Work Available</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span data-i18n="trust3">Safe Bubble-Wrap Packing</span></div>
+            <div class="trust-item"><span class="trust-dot"></span><span data-i18n="trust4">Easy WhatsApp Ordering</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo main">
+            <img src="images/hero_editorial.jpg" alt="Kangana editorial bridal bangles collection">
+            <span class="hero-tag" data-i18n="heroTag1">Festive &amp; Bridal Display</span>
+          </div>
+          <div class="hero-photo sub">
+            <img src="images/black_gold_wine.jpg" alt="Real gold work black, gold and wine bangles">
+            <span class="hero-tag" data-i18n="heroTag2">Real Gold Work</span>
+          </div>
+          <div class="hero-photo sub">
+            <img src="images/pink_stone.jpg" alt="Stone work bangles">
+            <span class="hero-tag" data-i18n="heroTag3">Stone &amp; AD Shimmer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Gold Signature Highlight -->
+    <section>
+      <div class="container">
+        <div class="gold-banner">
+          <div>
+            <span class="gold-badge" data-i18n="goldBadge">★ SIGNATURE PREMIUM COLLECTION</span>
+            <h2 data-i18n="goldTitle">Red &amp; Green Real Gold Work Bangles</h2>
+            <p data-i18n="goldDesc">Crafted with fine real golden work over rich bridal glass. Designed for weddings, Karwa Chauth, and festive occasions — priced higher than daily wear sets because of the authentic gold finish and hand detailing.</p>
+            <div class="gold-meta">
+              <span class="gold-price" id="signatureGoldPrice">₹949</span>
+              <button type="button" class="btn-gold" id="addSignatureBtn" data-i18n="goldCta">+ Add Signature Set</button>
+            </div>
+          </div>
+          <div class="gold-img-wrap">
+            <img src="images/black_gold_wine.jpg" alt="Signature Black, Gold and Wine Real Gold Work Bangles">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Collection -->
+    <section id="collection">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 data-i18n="colTitle">Browse Our Collection</h2>
+            <p data-i18n="colDesc">Tap a category below, pick your bangle size (2.2 – 2.8), and add to your bag.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filterBar"></div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Complete Bridal Tray Combo Builder -->
+    <section id="bridalTray">
+      <div class="container">
+        <div class="tray-box">
+          <div class="sec-head" style="margin-bottom:14px;">
+            <div>
+              <h2 data-i18n="trayTitle">Complete Bridal Tray Combo</h2>
+              <p data-i18n="trayDesc">Build your own 6-set or 12-set bridal bangle box! Tap bangles below to fill your tray and unlock an instant combo discount.</p>
+            </div>
+            <span class="tray-discount-badge" id="traySaveBadge">Save 10% on 6 · 15% on 12</span>
+          </div>
+
+          <div class="tray-top-bar">
+            <div class="tray-size-switch" role="group" aria-label="Tray size">
+              <button type="button" class="tray-size-btn active" id="traySize6">6-Set Tray (10% OFF)</button>
+              <button type="button" class="tray-size-btn" id="traySize12">12-Set Tray (15% OFF)</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:13px; font-weight:700; color:var(--maroon);" id="trayCounter">0 / 6 filled</span>
+              <select id="trayBangleSize" style="border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12px; font-weight:700; background:var(--card); color:var(--ink);">
+                <option value="2.2">Size 2.2</option>
+                <option value="2.4" selected>Size 2.4</option>
+                <option value="2.6">Size 2.6</option>
+                <option value="2.8">Size 2.8</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tray-layout">
+            <div class="tray-stage">
+              <div class="tray-slots-grid" id="traySlotsGrid"></div>
+              <div class="tray-summary">
+                <div class="tray-sum-row"><span data-i18n="trayOrig">Items Subtotal</span><span id="traySubtotal">₹0</span></div>
+                <div class="tray-sum-row save"><span id="trayDiscLabel">Combo Discount (10% OFF)</span><span id="trayDiscount">−₹0</span></div>
+                <div class="tray-sum-row final"><span data-i18n="trayFinal">Combo Tray Price</span><span id="trayFinalPrice">₹0</span></div>
+              </div>
+              <div class="tray-actions">
+                <button type="button" class="btn-primary" id="addTrayComboBtn" style="flex:1;" data-i18n="trayAddBtn">+ Add Bridal Tray Combo</button>
+                <button type="button" class="pill-btn" id="clearTrayBtn" data-i18n="trayClearBtn">Clear</button>
+              </div>
+            </div>
+
+            <div class="tray-picker" id="trayPickerGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Outfit Matcher -->
+    <section id="matcher">
+      <div class="container">
+        <div class="matcher-box">
+          <div class="sec-head" style="margin-bottom:6px;">
+            <div>
+              <h2 data-i18n="matchTitle">Match With Your Saree or Suit</h2>
+              <p data-i18n="matchDesc">Tap your outfit colour and we'll instantly show the best matching bangles from our stock.</p>
+            </div>
+          </div>
+          <div class="color-swatches" id="swatchBar"></div>
+          <div class="match-grid" id="matchGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple Size Guide -->
+    <section id="sizeGuide">
+      <div class="container">
+        <div class="size-guide-box">
+          <div class="size-diagram">
+            <svg viewBox="0 0 220 220" width="180" height="180" style="margin:0 auto 10px;" aria-label="Bangle diameter measurement guide">
+              <circle cx="110" cy="110" r="78" fill="none" stroke="#C29132" stroke-width="14"/>
+              <circle cx="110" cy="110" r="66" fill="none" stroke="#5C1725" stroke-width="2" stroke-dasharray="4 4"/>
+              <line x1="42" y1="110" x2="178" y2="110" stroke="#5C1725" stroke-width="2.5"/>
+              <polygon points="42,110 52,104 52,116" fill="#5C1725"/>
+              <polygon points="178,110 168,104 168,116" fill="#5C1725"/>
+              <rect x="74" y="92" width="72" height="22" rx="6" fill="#FAF5EE" stroke="#E6D8C6"/>
+              <text x="110" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#5C1725">Measure Inside</text>
+            </svg>
+            <p style="font-size:13px; color:var(--muted); font-weight:600;" data-i18n="sizeTip">Lay your best-fitting old bangle flat on a scale and measure straight across the inside edge.</p>
+          </div>
+          <div>
+            <h2 style="font-size:clamp(28px,3.2vw,36px); color:var(--maroon-deep); margin-bottom:8px;" data-i18n="sizeTitle">Easy Bangle Size Guide</h2>
+            <p style="color:var(--muted); font-size:14px; margin-bottom:16px;" data-i18n="sizeSub">Not sure about your size? Match your inside diameter below:</p>
+            <div class="size-cards">
+              <div class="size-info-card"><strong>2.2</strong><span>5.40 cm · Small</span></div>
+              <div class="size-info-card"><strong>2.4</strong><span>5.72 cm · Medium</span></div>
+              <div class="size-info-card"><strong>2.6</strong><span>6.03 cm · Standard</span></div>
+              <div class="size-info-card"><strong>2.8</strong><span>6.35 cm · Large</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <span class="brand-name serif" id="footerBrand">Kangana</span>
+        <div style="opacity:.82;" data-i18n="footerTag">Handcrafted Bangles · Firozabad, Uttar Pradesh</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px; font-size:13px;">
+        <div style="font-weight:700; color:#F7EBCE;" data-i18n="contactHead">Talk to Shopkeeper Directly</div>
+        <div>
+          <a href="mailto:abc.kangana@example.com" style="color:#F4E6D8; text-decoration:none;">✉️ abc.kangana@example.com</a>
+          <span style="opacity:.5; margin:0 8px;">|</span>
+          <a href="tel:+919800000000" style="color:#F4E6D8; text-decoration:none;">📞 +91 98XXX XXXXX (Demo)</a>
+        </div>
+        <div style="opacity:.72; font-size:11.5px;" data-i18n="footerNote">Demo Storefront · Prices &amp; Stock editable in Shopkeeper Mode (PIN: 1234)</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bag Drawer -->
+  <div class="overlay" id="bagOverlay"></div>
+  <aside class="drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3 data-i18n="bagTitle">Your Bangle Bag</h3>
+      <button type="button" class="icon-close" id="closeBagBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="bagItems"></div>
+    <div class="drawer-foot">
+      <div class="field">
+        <label for="custName" data-i18n="nameLabel">Your Name *</label>
+        <input type="text" id="custName" placeholder="e.g. Priya Sharma" required>
+      </div>
+      <div class="field">
+        <label for="custPhone" data-i18n="phoneLabel">Phone / WhatsApp Number *</label>
+        <input type="tel" id="custPhone" placeholder="e.g. 9876543210" maxlength="10" inputmode="numeric" required>
+      </div>
+      <div class="field">
+        <label for="custCity" data-i18n="cityLabel">Full Address / City &amp; Pincode *</label>
+        <input type="text" id="custCity" placeholder="House no, Area, City, Pincode" required>
+      </div>
+      <div class="total-row">
+        <span data-i18n="totalLabel">Total</span>
+        <span id="bagTotal">₹0</span>
+      </div>
+      <button type="button" class="btn-wa" id="whatsappBtn" data-i18n="waBtn">Place Order on WhatsApp</button>
+      <button type="button" class="pill-btn" id="copyOrderBtn" style="justify-content:center;" data-i18n="copyOrderBtn">Copy Order Message</button>
+    </div>
+  </aside>
+
+  <!-- Order Placed Confirmation Popup -->
+  <div class="modal-wrap" id="orderSuccessModal" aria-hidden="true">
+    <div class="modal order-success-modal">
+      <div class="order-success-icon">✓</div>
+      <h3 class="serif" id="orderSuccessTitle">Order Placed!</h3>
+      <p id="orderSuccessMsg" class="order-success-sub"></p>
+      <div class="order-success-card" id="orderSuccessSummary"></div>
+      <div class="order-success-actions">
+        <a href="#" target="_blank" rel="noopener" class="btn-wa" id="orderWaLink" style="text-decoration:none; text-align:center;">Open WhatsApp &amp; Send →</a>
+        <button type="button" class="pill-btn" id="closeOrderSuccessBtn" style="justify-content:center;">Done</button>
+      </div>
+    </div>
+  </div>
+  <!-- Shopkeeper (Owner) Modal -->
+  <div class="modal-wrap" id="ownerModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="ownerTitle">Shopkeeper Panel (Owner Mode)</h3>
+        <button type="button" class="icon-close" id="closeOwnerBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="ownerBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
