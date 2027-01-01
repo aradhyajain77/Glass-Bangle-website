@@ -47,10 +47,12 @@
         <button type="button" class="pill-btn" id="openOwnerBtn" title="Shopkeeper Mode">
           <span>⚙️</span><span class="hide-sm" data-i18n="ownerBtn">Shopkeeper</span>
         </button>
+       <button type="button" class="icon-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle Light / Night Theme">🌙</button>
         <button type="button" class="pill-btn bag-btn" id="openBagBtn">
           <span data-i18n="bagBtn">Bag</span>
           <span class="bag-count" id="bagCount">0</span>
         </button>
+        <button type="button" class="icon-toggle-btn mobile-menu-btn" id="openMobileMenuBtn" aria-label="Open menu" title="Menu">☰</button>
       </div>
     </div>
   </header>
@@ -225,24 +227,78 @@
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <span class="brand-name serif" id="footerBrand">Kangana</span>
-        <div style="opacity:.82;" data-i18n="footerTag">Handcrafted Bangles · Firozabad, Uttar Pradesh</div>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; font-size:13px;">
-        <div style="font-weight:700; color:#F7EBCE;" data-i18n="contactHead">Talk to Shopkeeper Directly</div>
-        <div>
-          <a href="mailto:abc.kangana@example.com" style="color:#F4E6D8; text-decoration:none;">✉️ abc.kangana@example.com</a>
-          <span style="opacity:.5; margin:0 8px;">|</span>
-          <a href="tel:+919800000000" style="color:#F4E6D8; text-decoration:none;">📞 +91 98XXX XXXXX (Demo)</a>
+<footer>
+    <div class="footer-multi">
+      <div class="footer-col">
+        <div class="brand" style="margin-bottom:10px;">
+          <div class="brand-mark" style="background:rgba(247,235,206,0.16); border:1px solid rgba(247,235,206,0.35);">K</div>
+          <span class="brand-name serif" id="footerBrand" style="color:#FFF7EB;">Kangana</span>
         </div>
-        <div style="opacity:.72; font-size:11.5px;" data-i18n="footerNote">Demo Storefront · Prices &amp; Stock editable in Shopkeeper Mode (PIN: 1234)</div>
+        <div style="opacity:.82; font-size:13.5px; line-height:1.6;" data-i18n="footerTag">Handcrafted Bangles · Firozabad, Uttar Pradesh</div>
+        <div style="opacity:.65; font-size:12px; margin-top:8px;">Curated velvet, cut-glass, stone work &amp; real gold finish sets with easy WhatsApp ordering.</div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Quick Links</h4>
+        <a href="#top">Home</a>
+        <a href="#collection" data-i18n="navCollection">Collection</a>
+        <a href="#bridalTray" data-i18n="navTray">Bridal Tray</a>
+        <a href="#matcher" data-i18n="navMatcher">Match Outfit</a>
+        <a href="#sizeGuide" data-i18n="navSize">Size Guide</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Categories</h4>
+        <a href="#collection" data-footer-cat="gold">Real Gold Work</a>
+        <a href="#collection" data-footer-cat="velvet">Velvet Bangles</a>
+        <a href="#collection" data-footer-cat="stone">Stone Work</a>
+        <a href="#collection" data-footer-cat="glass">Cut-Glass Sets</a>
+        <a href="#collection" data-footer-cat="festive">Festive Combos</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading" data-i18n="contactHead">Talk to Shopkeeper Directly</h4>
+        <a href="mailto:abc.kangana@example.com">✉️ abc.kangana@example.com</a>
+        <a href="tel:+919800000000">📞 +91 98XXX XXXXX (Demo)</a>
+        <a href="https://wa.me/919876543210?text=Namaste!%20I%20want%20to%20enquire%20about%20Kangana%20Bangles." target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
       </div>
     </div>
+    <div class="footer-bottom">
+      <span>© 2027 Kangana Bangles · Firozabad</span>
+      <span data-i18n="footerNote">Demo Storefront · Prices &amp; Stock editable in Shopkeeper Mode (PIN: 1234)</span>
+    </div>
   </footer>
+
+  <!-- Full-Screen Numbered Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-head">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <span class="brand-name serif" style="color:#FFF7EB;">Kangana</span>
+      </div>
+      <button type="button" class="icon-close" id="closeMobileMenuBtn" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="mobile-menu-links">
+      <a href="#top" data-mm-close><span class="mm-num">01</span><span>Home</span></a>
+      <a href="#collection" data-mm-close><span class="mm-num">02</span><span data-i18n="navCollection">Collection</span></a>
+      <a href="#bridalTray" data-mm-close><span class="mm-num">03</span><span data-i18n="navTray">Bridal Tray</span></a>
+      <a href="#matcher" data-mm-close><span class="mm-num">04</span><span data-i18n="navMatcher">Match Outfit</span></a>
+      <a href="#sizeGuide" data-mm-close><span class="mm-num">05</span><span data-i18n="navSize">Size Guide</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <button type="button" class="btn-primary" id="mobileMenuBagBtn" style="width:100%; justify-content:center;">Open Bangle Bag →</button>
+      <a href="https://wa.me/919876543210?text=Namaste!%20I%20want%20to%20order%20from%20Kangana%20Bangles." target="_blank" rel="noopener" class="btn-wa" style="text-decoration:none; text-align:center;">Chat on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-wrap" id="quickViewModal" aria-hidden="true">
+    <div class="modal quick-view-modal">
+      <button type="button" class="icon-close qv-close" id="closeQuickViewBtn" aria-label="Close">✕</button>
+      <div class="qv-grid" id="quickViewBody"></div>
+    </div>
+  </div>
+ 
 
   <!-- Bag Drawer -->
   <div class="overlay" id="bagOverlay"></div>
