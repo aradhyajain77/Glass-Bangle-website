@@ -890,3 +890,111 @@ const url = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(buildOrder
       }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
       targets.forEach((el) => observer.observe(el));
     })();
+// Level-Up 3: Light / Night Maroon Theme Toggle
+    (function initThemeToggle() {
+      const btn = $("themeToggleBtn");
+      if (!btn) return;
+      const saved = safeStorage.get("kangana_theme_v1", "light");
+      const apply = (mode) => {
+        document.body.classList.toggle("dark-theme", mode === "dark");
+        btn.textContent = mode === "dark" ? "☀️" : "🌙";
+      };
+      apply(saved);
+      btn.addEventListener("click", () => {
+        const next = document.body.classList.contains("dark-theme") ? "light" : "dark";
+        safeStorage.set("kangana_theme_v1", next);
+        apply(next);
+      });
+    })();
+
+    // Level-Up 4: Full-Screen Numbered Mobile Menu
+    (function initMobileMenu() {
+      const menu = $("mobileMenu");
+      const openBtn = $("openMobileMenuBtn");
+      const closeBtn = $("closeMobileMenuBtn");
+      const bagBtn = $("mobileMenuBagBtn");
+      if (!menu || !openBtn) return;
+
+      const close = () => {
+        menu.classList.remove("open");
+        menu.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("opener-locked");
+      };
+      openBtn.addEventListener("click", () => {
+        menu.classList.add("open");
+        menu.setAttribute("aria-hidden", "false");
+        document.body.classList.add("opener-locked");
+      });
+      closeBtn?.addEventListener("click", close);
+      menu.querySelectorAll("[data-mm-close]").forEach((a) => a.addEventListener("click", close));
+      bagBtn?.addEventListener("click", () => { close(); openBag(); });
+    })();
+
+    // Level-Up 5: Product Quick-View Modal & Footer Category Jump
+    function openQuickView(pid) {
+      const p = products.find((x) => x.id === pid);
+      const modal = $("quickViewModal");
+      const body = $("quickViewBody");
+      if (!p || !modal || !body) return;
+      const title = lang === "hi" ? (p.nameHi || p.nameEn) : p.nameEn;
+      const unit = lang === "hi" ? (p.unitHi || p.unitEn) : p.unitEn;
+      const curSize = selectedSize[p.id] || "2.4";
+      body.innerHTML = `
+        <img src="${p.img}" alt="${title}" class="qv-img">
+        <div class="qv-info">
+          <span class="sec-kicker" style="margin-bottom:0;"><span class="kicker-dot"></span>${p.premium ? t("premiumTag") : catLabel(p.cat)}</span>
+          <h3 class="qv-title serif">${title}</h3>
+          <div style="font-size:13.5px; color:var(--muted);">${unit}</div>
+          <div class="qv-price">₹${p.price}</div>
+          <div class="size-row">
+            <span class="size-label">${t("sizeWord")}:</span>
+            ${SIZES.map((s) => `<button type="button" class="size-chip ${curSize === s ? "active" : ""}" data-qv-size="${s}" data-qv-pid="${p.id}">${s}</button>`).join("")}
+          </div>
+          <button type="button" class="btn-primary" id="qvAddBtn" data-qv-add="${p.id}" ${p.inStock ? "" : "disabled"} style="width:100%; justify-content:center; margin-top:6px;">
+            ${p.inStock ? (lang === "hi" ? "+ बैग में जोड़ें" : "+ Add to Bangle Bag") : t("outOfStock")}
+          </button>
+          <div style="font-size:12px; color:var(--muted); opacity:.85;">✓ Safe bubble-wrap packing · Direct WhatsApp checkout</div>
+        </div>
+      `;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    const closeQuickView = () => {
+      const modal = $("quickViewModal");
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    };
+    $("closeQuickViewBtn")?.addEventListener("click", closeQuickView);
+    $("quickViewModal")?.addEventListener("click", (e) => { if (e.target === $("quickViewModal")) closeQuickView(); });
+
+    document.addEventListener("click", (e) => {
+      const imgWrap = e.target.closest(".product-card .card-img-wrap");
+      if (imgWrap) {
+        const card = imgWrap.closest("[data-pid]");
+        if (card) openQuickView(card.dataset.pid);
+        return;
+      }
+      const qvSize = e.target.closest("[data-qv-size]");
+      if (qvSize) {
+        selectedSize[qvSize.dataset.qvPid] = qvSize.dataset.qvSize;
+        renderProducts();
+        renderMatches();
+        openQuickView(qvSize.dataset.qvPid);
+        return;
+      }
+      const qvAdd = e.target.closest("[data-qv-add]");
+      if (qvAdd) {
+        addToBag(qvAdd.dataset.qvAdd);
+        closeQuickView();
+        openBag();
+        return;
+      }
+      const footCat = e.target.closest("[data-footer-cat]");
+      if (footCat) {
+        activeCat = footCat.dataset.footerCat;
+        renderFilters();
+        renderProducts();
+      }
+    });
