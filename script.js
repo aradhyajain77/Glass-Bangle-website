@@ -890,22 +890,6 @@ const url = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(buildOrder
       }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
       targets.forEach((el) => observer.observe(el));
     })();
-// Level-Up 3: Light / Night Maroon Theme Toggle
-    (function initThemeToggle() {
-      const btn = $("themeToggleBtn");
-      if (!btn) return;
-      const saved = safeStorage.get("kangana_theme_v1", "light");
-      const apply = (mode) => {
-        document.body.classList.toggle("dark-theme", mode === "dark");
-        btn.textContent = mode === "dark" ? "☀️" : "🌙";
-      };
-      apply(saved);
-      btn.addEventListener("click", () => {
-        const next = document.body.classList.contains("dark-theme") ? "light" : "dark";
-        safeStorage.set("kangana_theme_v1", next);
-        apply(next);
-      });
-    })();
 
     // Level-Up 4: Full-Screen Numbered Mobile Menu
     (function initMobileMenu() {
