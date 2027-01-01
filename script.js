@@ -875,3 +875,18 @@ const url = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(buildOrder
         setTimeout(() => opener.classList.add("is-hidden"), 1350);
       });
     })();
+   // Level-Up 1: Smooth Scroll-Reveal Observer
+    (function initScrollReveal() {
+      const targets = document.querySelectorAll("main section .gold-banner, main section .sec-head, main section .tray-box, main section .matcher-box, main section .size-guide-box");
+      if (!("IntersectionObserver" in window)) return;
+      targets.forEach((el) => el.classList.add("reveal-up"));
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+      targets.forEach((el) => observer.observe(el));
+    })();
