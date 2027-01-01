@@ -1235,35 +1235,7 @@ body.opener-locked { overflow: hidden; }
       opacity: 0;
       pointer-events: none;
     } 
-   /* Level-Up 3: Night Maroon Dark Theme */
-    body.dark-theme {
-      --bg: #170C10;
-      --bg-soft: #221218;
-      --card: #27151C;
-      --maroon: #F0C46B;
-      --maroon-deep: #FFF3DC;
-      --maroon-soft: #E5B352;
-      --gold: #D9AA43;
-      --gold-light: rgba(217, 170, 67, 0.16);
-      --ink: #F9EFE6;
-      --muted: #CBB6B9;
-      --border: #3E232C;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    body.dark-theme .site-header { background: rgba(23, 12, 16, 0.92); }
-    body.dark-theme .btn-primary { background: linear-gradient(90deg, #D9AA43, #F5DA8D); color: #241418; }
-    body.dark-theme .size-chip.active,
-    body.dark-theme .filter-pill.active,
-    body.dark-theme .tray-size-btn.active,
-    body.dark-theme .add-btn,
-    body.dark-theme .bag-btn {
-      background: #D9AA43;
-      color: #241418;
-      border-color: #D9AA43;
-    }
-    body.dark-theme .bag-count { background: #241418; color: #F5DA8D; }
-    body.dark-theme .swatch-btn.active { border-color: #D9AA43; }
-    body { transition: background 0.35s ease, color 0.35s ease; }
+ 
 
     .icon-toggle-btn {
       width: 38px; height: 38px; border-radius: 50%;
