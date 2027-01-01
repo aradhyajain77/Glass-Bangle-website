@@ -1178,3 +1178,60 @@ body.opener-locked { overflow: hidden; }
       gap: 8px;
       margin-top: 4px;
     }
+   /* Level-Up 1: Numbered Section Micro-Labels */
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    /* Level-Up 1: Smooth Scroll-Reveal Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Level-Up 2: Always-On Floating WhatsApp Button */
+    .wa-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 90;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      text-decoration: none;
+    }
+    .wa-fab:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 14px 30px rgba(37, 211, 102, 0.48);
+    }
+    body.opener-locked .wa-fab {
+      opacity: 0;
+      pointer-events: none;
+    } 
